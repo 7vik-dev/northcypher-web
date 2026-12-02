@@ -4,6 +4,7 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname);
 const port = Number(process.env.PORT) || 3000;
+const host = process.env.HOST || "127.0.0.1";
 
 const mimeTypes = {
   ".css": "text/css; charset=utf-8",
@@ -123,6 +124,6 @@ const server = http.createServer((request, response) => {
   });
 });
 
-server.listen(port, "127.0.0.1", () => {
-  console.log(`NorthCypher local site running at http://127.0.0.1:${port}`);
+server.listen(port, host, () => {
+  console.log(`NorthCypher site running at http://${host}:${port}`);
 });
